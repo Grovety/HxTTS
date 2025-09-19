@@ -135,9 +135,9 @@ All communication occurs in fixed-format frames with the following layout:
 
     | Bit range | Field name           | Description                   |
     | --------- | -------------------- | ----------------------------- |
-    | 7:3       | RESERVED             | Reserved                      |
-    | 2:1       | REPEAT               | Repeat generation             |
-    | 0:0       | BUFFER_RESET_ON_DONE | Reset buffer after generation |
+    | 7:2       | RESERVED             | Reserved                      |
+    |  1        | REPEAT               | Repeat generation             |
+    |  0        | BUFFER_RESET_ON_DONE | Reset buffer after generation |
 
     > Mutually exclusive flags
 
@@ -181,9 +181,9 @@ All communication occurs in fixed-format frames with the following layout:
 
     | Bit range | Field name | Description                                |
     | --------- | ---------- | ------------------------------------------ |
-    | 7:3       | RESERVED   | Reserved                                   |
-    | 2:1       | ERROR      | Raise interrupt on error                   |
-    | 0:0       | DONE       | Raise interrupt on generation finish event |
+    | 7:2       | RESERVED   | Reserved                                   |
+    |  1        | ERROR      | Raise interrupt on error                   |
+    |  0        | DONE       | Raise interrupt on generation finish event |
 
 - **INT_STATUS**: (0x11) - Interrupt status.
 
@@ -191,8 +191,8 @@ All communication occurs in fixed-format frames with the following layout:
 
     | Bit range | Field name | Description                                |
     | --------- | ---------- | ------------------------------------------ |
-    | 7:3       | RESERVED   | Reserved                                   |
-    | 2:1       | ERROR      | Raise interrupt on error                   |
-    | 0:0       | DONE       | Raise interrupt on generation finish event |
+    | 7:2       | RESERVED   | Reserved                                   |
+    |  1        | ERROR      | Raise interrupt on error                   |
+    |  0        | DONE       | Raise interrupt on generation finish event |
 
     > INT status bits persists until explicitly read
